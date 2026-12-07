@@ -1,0 +1,12 @@
+.{
+    .name = .day2,
+    .version = "0.0.0",
+    .fingerprint = 0xea3f8d60ea3d17c8,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
