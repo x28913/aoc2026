@@ -2,20 +2,17 @@ const std = @import("std");
 const Io = std.Io;
 
 fn dist(input: []const u8) usize {
-    const pattern = "roygbv".*;
-    var distance: usize = 1;
-    var idx: usize = 1;
-    var prev_color: u8 = 0;
+    const pattern = "roygbv";
+    var distance: usize = 0;
+    var prev_pos: usize = 0;
 
     for (input) |color| {
-        if (pattern[idx] == prev_color) {
-            idx = (idx + 1) % pattern.len;
-            distance += 1;
-        }
-        while (pattern[idx] != color) : (idx = (idx + 1) % pattern.len) {
-            distance += 1;
-        }
-        prev_color = color;
+        const pos = std.mem.findScalar(u8, pattern, color).?;
+        var steps = (pos + pattern.len - prev_pos) % pattern.len;
+        if (steps == 0) // same color
+            steps = pattern.len;
+        distance += steps;
+        prev_pos = pos;
     }
     return distance;
 }

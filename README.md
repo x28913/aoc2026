@@ -10,3 +10,5 @@ I spent significantly more time on it, and I still hadn't solved it. I started m
 I ended up with nested loops, and after some more effort - it worked. And then I finally saw the second part... "Rearrange"?
 
 It became obvious that my solution with two loops is brute-force, and there must be another way to calculate distances.
+
+I realized that the most important concent (at least for part one) is 'distance = pos1 - pos0'.
