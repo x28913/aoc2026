@@ -14,3 +14,5 @@ It became obvious that my solution with two loops is brute-force, and there must
 I realized that the most important concent (at least for part one) is 'distance = pos1 - pos0'.
 
 Spent even more hours debugging part 2... But it worked! Though ugly it is. I will spend some more time optimizing part 2, but it's done.
+
+A little cleanup, got rid of the 'if == 0 then 6' statement. I will not optimize it any further, I kind of like it.

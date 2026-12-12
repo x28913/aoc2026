@@ -2,11 +2,8 @@ const std = @import("std");
 
 const pattern = "roygbv";
 
-inline fn steps(prev: usize, pos: usize) usize {
-    var s = (pos + pattern.len - prev) % pattern.len;
-    if (s == 0) // same color
-        s = pattern.len;
-    return s;
+inline fn d(prev: usize, pos: usize) usize {
+    return (pos + pattern.len - prev - 1) % pattern.len + 1;
 }
 
 inline fn posOf(color: u8) usize {
@@ -19,7 +16,7 @@ fn totalDist(input: []const u8) usize {
 
     for (input) |color| {
         const p = posOf(color);
-        distance += steps(prev_pos, p);
+        distance += d(prev_pos, p);
         prev_pos = p;
     }
     return distance;
@@ -27,27 +24,27 @@ fn totalDist(input: []const u8) usize {
 
 fn reorder(input: []u8) void {
     var prev_pos: usize = 0;
-    for (input, 0..) |fixed_color, fixed_idx| {
-        const fixed_pos = posOf(fixed_color);
-        const fixed_dist = steps(prev_pos, fixed_pos);
+    for (input, 0..) |anchor_color, anchor_idx| {
+        const anchor_pos = posOf(anchor_color);
+        const anchor_dist = d(prev_pos, anchor_pos);
 
-        var idx: usize = fixed_idx + 1;
-        var found_idx: ?usize = null;
-        var found_dist: usize = fixed_dist;
-        while (idx < input.len) : (idx += 1) {
-            const next_color = input[idx];
+        var i: usize = anchor_idx + 1;
+        var best_idx: ?usize = null;
+        var best_dist: usize = anchor_dist;
+        while (i < input.len) : (i += 1) {
+            const next_color = input[i];
             const next_pos = posOf(next_color);
-            const new_dist = steps(prev_pos, next_pos);
+            const new_dist = d(prev_pos, next_pos);
 
-            if (new_dist > found_dist) {
-                found_idx = idx;
-                found_dist = new_dist;
+            if (new_dist > best_dist) {
+                best_idx = i;
+                best_dist = new_dist;
             }
         }
-        if (found_idx) |found| {
-            std.mem.swap(u8, &input[fixed_idx], &input[found]);
+        if (best_idx) |found| {
+            std.mem.swap(u8, &input[anchor_idx], &input[found]);
         }
-        prev_pos = posOf(input[fixed_idx]);
+        prev_pos = posOf(input[anchor_idx]);
     }
 }
 
