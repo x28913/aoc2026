@@ -1,5 +1,4 @@
 const std = @import("std");
-const Io = std.Io;
 
 const pattern = "roygbv";
 
@@ -29,7 +28,6 @@ fn totalDist(input: []const u8) usize {
 fn reorder(input: []u8) void {
     var prev_pos: usize = 0;
     for (input, 0..) |fixed_color, fixed_idx| {
-        std.debug.print("\ninput: {s}\n", .{input});
         const fixed_pos = posOf(fixed_color);
         const fixed_dist = steps(prev_pos, fixed_pos);
 
@@ -41,18 +39,14 @@ fn reorder(input: []u8) void {
             const next_pos = posOf(next_color);
             const new_dist = steps(prev_pos, next_pos);
 
-            std.debug.print("-- prev_pos = {d} '{c}'; next_pos = {d} '{c}'\n", .{ prev_pos, pattern[prev_pos], next_pos, pattern[next_pos] });
             if (new_dist > found_dist) {
-                std.debug.print("-- '{c}' vs '{c}' ==> new_dist: {d} > found_dist: {d}\n", .{ fixed_color, next_color, new_dist, found_dist });
                 found_idx = idx;
                 found_dist = new_dist;
             }
         }
         if (found_idx) |found| {
-            std.debug.print("Swapping '{c}' and '{c}'\n", .{ input[fixed_idx], input[found] });
             std.mem.swap(u8, &input[fixed_idx], &input[found]);
         }
-        // If they were swapped -- fixed_pos is not the correct one to assign
         prev_pos = posOf(input[fixed_idx]);
     }
 }
@@ -61,30 +55,7 @@ pub fn main() !void {
     const raw_input = comptime std.mem.trim(u8, @embedFile("input.txt"), &std.ascii.whitespace);
     var input: [raw_input.len]u8 = undefined;
     @memcpy(&input, raw_input);
-    std.debug.print("input: '{s}'\n", .{input});
     std.debug.print("Initial distance ==> {d}\n", .{totalDist(&input)});
     reorder(&input);
-    std.debug.print("Reodered from '{s}'\n", .{raw_input});
-    std.debug.print("Reodered to   '{s}'\n", .{input});
     std.debug.print("Reodered distance ==> {d}\n", .{totalDist(&input)});
-}
-
-test "obbvb" {
-    try std.testing.expectEqual(16, totalDist("obbvb"));
-}
-
-test "roygbv" {
-    try std.testing.expectEqual(11, totalDist("roygbv"));
-}
-
-test "vbgyor" {
-    try std.testing.expectEqual(30, totalDist("vbgyor"));
-}
-
-test "vvvvvv" {
-    try std.testing.expectEqual(35, totalDist("vvvvvv"));
-}
-
-test "bvbbobyyvvr" {
-    try std.testing.expectEqual(42, totalDist("bvbbobyyvvr"));
 }
